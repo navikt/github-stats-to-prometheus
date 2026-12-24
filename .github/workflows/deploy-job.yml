@@ -28,7 +28,7 @@ jobs:
       - name: Test & build
         run: ./gradlew test installDist
       - name: Build & push docker image + SBOM
-        uses: nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef
+        uses: nais/docker-build-push@2cbd64fdee88210aa12d6e871b4672f036a55ee7
         id: docker-push
         with:
           team: appsec
@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: nais/deploy/actions/deploy@c9daf8cb60fe658773964ad6d548d92d441705c7
+      - uses: nais/deploy/actions/deploy@35c909a539abe11f58759a953a131cb33236248d
         env:
           RESOURCE: .nais/nais.yaml
           CLUSTER: prod-gcp
@@ -74,6 +74,6 @@ jobs:
           format: 'sarif'
           scanners: 'secret'
           output: 'trivy.sarif'
-      - uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: 'trivy.sarif'
